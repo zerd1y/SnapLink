@@ -1,0 +1,32 @@
+server:
+  port: 8002
+
+spring:
+  datasource:
+    username: root
+    password: 123456
+    url: jdbc:mysql://127.0.0.1:13306/shortlink?characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&serverTimezone=GMT%2B8
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-test-query: select 1
+      connection-timeout: 20000
+      idle-timeout: 300000
+      maximum-pool-size: 5
+      minimum-idle: 5
+  data:
+    redis:
+      host: localhost
+      port: 16379
+      database: 0
+      password: 123456
+      timeout: 5000ms
+  cloud:
+    nacos:
+      discovery:
+        enabled: false # 禁用服务发现
+      config:
+        enabled: false # 禁用配置中心
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true # 开启驼峰命名自动映射
